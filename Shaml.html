@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Shaml+ graduation project case study by Hajar Alharthi."
+  />
+
+  <title>Shaml+ — Hajar Alharthi</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: "#0B1220",
+            card: "#162032",
+            cardHover: "#1D2A40",
+            blue: "#4F8EF7",
+            blueHover: "#79AFFF",
+            text: "#F8FAFC",
+            muted: "#A8B3C7"
+          },
+          fontFamily: {
+            serif: ["Cormorant Garamond", "serif"],
+            sans: ["Cormorant Garamond", "serif"],
+            display: ["Cormorant Garamond", "serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #0B1220;
+      --card: #162032;
+      --card-hover: #1D2A40;
+      --text: #F8FAFC;
+      --muted: #A8B3C7;
+      --border: rgba(255,255,255,0.08);
+      --soft-border: rgba(255,255,255,0.14);
+      --header-bg: rgba(11,18,32,0.9);
+      --shadow: 0 24px 50px rgba(24,78,150,0.2);
+    }
+
+    body.light {
+      --bg: #F5F8FC;
+      --card: #FFFFFF;
+      --card-hover: #EEF4FC;
+      --text: #0F172A;
+      --muted: #526071;
+      --border: rgba(15,23,42,0.09);
+      --soft-border: rgba(15,23,42,0.16);
+      --header-bg: rgba(245,248,252,0.92);
+      --shadow: 0 20px 45px rgba(30,64,175,0.12);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 88% 8%, rgba(79,142,247,0.18), transparent 28%),
+        radial-gradient(circle at 10% 72%, rgba(121,175,255,0.10), transparent 24%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Cormorant Garamond", serif;
+      font-weight: 500;
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: -3;
+    }
+
+    body.light::before {
+      background:
+        linear-gradient(rgba(15,23,42,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,23,42,0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    h1, h2, h3, h4 {
+      font-weight: 700;
+    }
+
+    p, li, span, a, button {
+      font-family: "Cormorant Garamond", serif;
+    }
+
+    a, button {
+      font-weight: 600;
+    }
+
+    ::selection {
+      background: #4F8EF7;
+      color: #ffffff;
+    }
+
+    section {
+      scroll-margin-top: 92px;
+    }
+
+    .site-header {
+      background: var(--header-bg);
+      border-color: var(--border);
+      box-shadow: 0 1px 0 rgba(79,142,247,0.08);
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      font-size: 1.5rem;
+      font-weight: 700;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .logo-first {
+      color: var(--text);
+    }
+
+    .logo-last {
+      color: #4F8EF7;
+    }
+
+    .nav-link,
+    .button,
+    .icon-button,
+    .language-button,
+    .card {
+      transition: all 0.3s ease;
+    }
+
+    .nav-link {
+      color: var(--muted);
+    }
+
+    .nav-link:hover {
+      color: #79AFFF;
+    }
+
+    .icon-button,
+    .language-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      border: 1px solid var(--soft-border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 13px;
+      cursor: pointer;
+    }
+
+    .icon-button {
+      width: 42px;
+      padding: 0;
+      font-size: 18px;
+    }
+
+    .icon-button:hover,
+    .language-button:hover {
+      border-color: #4F8EF7;
+      color: #79AFFF;
+      transform: translateY(-2px);
+    }
+
+    .hero-title {
+      text-shadow: 0 0 38px rgba(79,142,247,0.24);
+      background: linear-gradient(115deg, #F8FAFC 8%, #79AFFF 58%, #4F8EF7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      width: fit-content;
+    }
+
+    body.light .hero-title {
+      background: linear-gradient(115deg, #0F172A 10%, #2563EB 60%, #4F8EF7 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+
+    .hero-section {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .hero-section::before {
+      content: "";
+      position: absolute;
+      inset: 8% 0 0;
+      z-index: -1;
+      border-radius: 36px;
+      background: radial-gradient(ellipse at 80% 20%, rgba(79,142,247,0.14), transparent 58%);
+      pointer-events: none;
+    }
+
+    .button-primary {
+      background: #4F8EF7;
+      color: #0B1220;
+      box-shadow: 0 12px 28px rgba(79,142,247,0.22);
+    }
+
+    .button-primary:hover {
+      background: #79AFFF;
+      border-color: #79AFFF;
+      box-shadow: 0 16px 34px rgba(79,142,247,0.30);
+    }
+
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 54px;
+      height: 3px;
+      margin-top: 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #4F8EF7, #79AFFF);
+    }
+
+    [dir="rtl"] .section-title::after {
+      margin-right: 0;
+      margin-left: auto;
+    }
+
+    .section-title {
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      background: var(--card-hover);
+      border-color: rgba(79,142,247,0.7);
+      box-shadow: var(--shadow);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(79,142,247,0.55);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 15px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid #4F8EF7;
+      color: #4F8EF7;
+      border-radius: 999px;
+      padding: 12px 24px;
+    }
+
+    .button:hover {
+      background: #79AFFF;
+      border-color: #79AFFF;
+      color: #0B1220;
+      transform: translateY(-2px);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid rgba(79,142,247,0.65);
+      outline-offset: 3px;
+    }
+
+    .main-text {
+      color: var(--text);
+    }
+
+    .divider,
+    .section-border {
+      border-color: var(--border);
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 900px;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      background: var(--card);
+    }
+
+    .background-orb {
+      position: fixed;
+      border-radius: 999px;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: -2;
+      opacity: 0.45;
+      transition: transform 0.2s ease-out;
+    }
+
+    .orb-one {
+      width: 260px;
+      height: 260px;
+      top: 12%;
+      right: 6%;
+      background: rgba(79,142,247,0.16);
+    }
+
+    .orb-two {
+      width: 220px;
+      height: 220px;
+      left: 4%;
+      bottom: 12%;
+      background: rgba(121,175,255,0.11);
+    }
+
+    .wireframe-line {
+      position: fixed;
+      width: 180px;
+      height: 180px;
+      border: 1px solid rgba(79,142,247,0.12);
+      border-radius: 28px;
+      transform: rotate(14deg);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .wireframe-one {
+      top: 24%;
+      left: -70px;
+    }
+
+    .wireframe-two {
+      right: -80px;
+      bottom: 18%;
+      transform: rotate(-12deg);
+    }
+
+    [dir="rtl"] body {
+      text-align: right;
+      font-family: Calibri, Arial, sans-serif;
+    }
+
+    [dir="rtl"] body * {
+      font-family: Calibri, Arial, sans-serif !important;
+    }
+
+    [dir="rtl"] h1,
+    [dir="rtl"] h2,
+    [dir="rtl"] h3,
+    [dir="rtl"] h4 {
+      font-weight: 700;
+    }
+
+    [dir="rtl"] .logo {
+      gap: 6px;
+    }
+
+    @media (max-width: 768px) {
+      .pdf-frame {
+        height: 620px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="background-orb orb-one" aria-hidden="true"></div>
+  <div class="background-orb orb-two" aria-hidden="true"></div>
+  <div class="wireframe-line wireframe-one" aria-hidden="true"></div>
+  <div class="wireframe-line wireframe-two" aria-hidden="true"></div>
+
+  <header class="site-header fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b">
+    <nav class="max-w-6xl mx-auto px-5 md:px-6 py-4 flex items-center justify-between gap-4">
+
+      <a href="index.html" class="logo" aria-label="Hajar Alharthi">
+        <span class="logo-first" data-en="Hajar" data-ar="هاجر">Hajar</span>
+        <span class="logo-last" data-en="Alharthi" data-ar="الحارثي">Alharthi</span>
+      </a>
+
+      <div class="flex items-center gap-3 md:gap-5">
+        <div class="hidden md:flex items-center gap-8 text-base whitespace-nowrap">
+          <a href="index.html#projects" class="nav-link" data-en="Projects" data-ar="المشاريع">Projects</a>
+          <a href="index.html#contact" class="nav-link" data-en="Contact" data-ar="التواصل">Contact</a>
+        </div>
+
+        <button
+          id="languageToggle"
+          type="button"
+          class="language-button"
+          aria-label="Switch language"
+        >
+          AR
+        </button>
+
+        <button
+          id="themeToggle"
+          type="button"
+          class="icon-button"
+          aria-label="Switch color mode"
+        >
+          ☀
+        </button>
+      </div>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <section class="hero-section pt-36 pb-16 px-5 md:px-6">
+      <div class="max-w-6xl mx-auto">
+
+        <p
+          class="italic text-xl md:text-2xl text-blue mb-4"
+          data-en="Human-Computer Interaction | Graduation Project"
+          data-ar="تفاعل الإنسان مع الحاسب | مشروع التخرج"
+        >
+          Human-Computer Interaction | Graduation Project
+        </p>
+
+        <h1 class="hero-title text-5xl md:text-7xl mb-6">
+          Shaml<span class="text-blue">+</span>
+        </h1>
+
+        <p
+          class="muted text-lg md:text-xl max-w-3xl leading-relaxed mb-8"
+          data-en="A user-centered digital platform designed to improve external child visitation services for parents, children, and administrators."
+          data-ar="منصة رقمية متمحورة حول المستخدم تهدف إلى تحسين خدمات الزيارات الخارجية للأطفال للوالدين والأطفال والإداريين."
+        >
+          A user-centered digital platform designed to improve external child
+          visitation services for parents, children, and administrators.
+        </p>
+
+        <a href="#case-study" class="button button-primary">
+          <span data-en="View Case Study" data-ar="استعراض دراسة الحالة">View Case Study</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+
+      </div>
+    </section>
+
+    <section id="case-study" class="section-border py-12 px-5 md:px-6 border-t">
+      <div class="max-w-6xl mx-auto">
+
+        <article class="card p-8 md:p-10">
+          <h2
+            class="section-title text-2xl md:text-3xl text-blue mb-5"
+            data-en="Project Overview"
+            data-ar="نبذة عن المشروع"
+          >
+            Project Overview
+          </h2>
+
+          <p
+            class="muted text-lg leading-relaxed max-w-4xl"
+            data-en="Shaml+ digitizes the external visitation journey through connected experiences for parents, children, and administrative staff."
+            data-ar="يحوّل شمل بلس رحلة الزيارات الخارجية إلى تجربة رقمية مترابطة تخدم الوالدين والأطفال والموظفين الإداريين."
+          >
+            Shaml+ digitizes the external visitation journey through connected
+            experiences for parents, children, and administrative staff.
+          </p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="px-5 md:px-6 py-10">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+
+        <article class="card p-8">
+          <p class="italic text-lg text-blue mb-3" data-en="The Problem" data-ar="المشكلة">The Problem</p>
+
+          <h2
+            class="text-2xl md:text-3xl mb-6"
+            data-en="A fragmented service journey"
+            data-ar="رحلة خدمة متفرقة ومعقدة"
+          >
+            A fragmented service journey
+          </h2>
+
+          <ul class="space-y-3 muted text-lg">
+            <li data-en="• Manual and disconnected procedures." data-ar="• إجراءات يدوية وغير مترابطة.">• Manual and disconnected procedures.</li>
+            <li data-en="• Limited visibility of visit requests." data-ar="• ضعف وضوح حالة طلبات الزيارة.">• Limited visibility of visit requests.</li>
+            <li data-en="• Unclear communication between users." data-ar="• تواصل غير واضح بين المستخدمين.">• Unclear communication between users.</li>
+            <li data-en="• No dedicated child-friendly experience." data-ar="• غياب تجربة مخصصة ومناسبة للأطفال.">• No dedicated child-friendly experience.</li>
+          </ul>
+        </article>
+
+        <article class="card p-8">
+          <p class="italic text-lg text-blue mb-3" data-en="The Solution" data-ar="الحل">The Solution</p>
+
+          <h2
+            class="text-2xl md:text-3xl mb-6"
+            data-en="One connected digital platform"
+            data-ar="منصة رقمية موحدة ومترابطة"
+          >
+            One connected digital platform
+          </h2>
+
+          <ul class="space-y-3 muted text-lg">
+            <li data-en="• Visit requests, tracking, and reminders." data-ar="• طلبات الزيارة والمتابعة والتذكيرات.">• Visit requests, tracking, and reminders.</li>
+            <li data-en="• A supportive child-focused experience." data-ar="• تجربة داعمة ومخصصة للطفل.">• A supportive child-focused experience.</li>
+            <li data-en="• Safe communication and support services." data-ar="• تواصل آمن وخدمات دعم.">• Safe communication and support services.</li>
+            <li data-en="• An admin dashboard for case management." data-ar="• لوحة تحكم إدارية لإدارة الحالات.">• An admin dashboard for case management.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="px-5 md:px-6 py-10">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+
+        <article class="card p-8 md:p-10">
+          <h2
+            class="section-title text-2xl md:text-3xl text-blue mb-6"
+            data-en="My Role"
+            data-ar="دوري في المشروع"
+          >
+            My Role
+          </h2>
+
+          <div class="flex flex-wrap gap-3">
+            <span class="tag" data-en="UX Research" data-ar="أبحاث تجربة المستخدم">UX Research</span>
+            <span class="tag" data-en="UX Design" data-ar="تصميم تجربة المستخدم">UX Design</span>
+            <span class="tag" data-en="UI Design" data-ar="تصميم واجهات المستخدم">UI Design</span>
+            <span class="tag" data-en="Wireframing" data-ar="المخططات الهيكلية">Wireframing</span>
+            <span class="tag" data-en="Prototyping" data-ar="النمذجة الأولية">Prototyping</span>
+            <span class="tag" data-en="Usability Testing" data-ar="اختبارات قابلية الاستخدام">Usability Testing</span>
+          </div>
+        </article>
+
+        <article class="card p-8 md:p-10">
+          <h2
+            class="section-title text-2xl md:text-3xl text-blue mb-6"
+            data-en="Tools Used"
+            data-ar="الأدوات المستخدمة"
+          >
+            Tools Used
+          </h2>
+
+          <div class="flex flex-wrap gap-3">
+            <span class="tag">Figma</span>
+            <span class="tag">FigJam</span>
+            <span class="tag">Google Forms</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="px-5 md:px-6 py-10">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+
+        <article class="card p-8 md:p-10">
+          <h2
+            class="section-title text-2xl md:text-3xl text-blue mb-6"
+            data-en="Project Outcome"
+            data-ar="نتيجة المشروع"
+          >
+            Project Outcome
+          </h2>
+
+          <p
+            class="muted text-lg leading-relaxed"
+            data-en="Usability testing showed that the main journeys were understandable for parents, children, and administrators, while revealing opportunities to improve wording, guidance, and status clarity."
+            data-ar="أظهرت اختبارات قابلية الاستخدام أن المسارات الأساسية كانت مفهومة للوالدين والأطفال والإداريين، مع وجود فرص لتحسين الصياغة والإرشاد ووضوح الحالات."
+          >
+            Usability testing showed that the main journeys were understandable
+            for parents, children, and administrators, while revealing
+            opportunities to improve wording, guidance, and status clarity.
+          </p>
+        </article>
+
+        <article class="card p-8 md:p-10">
+          <h2
+            class="section-title text-2xl md:text-3xl text-blue mb-6"
+            data-en="What I Learned"
+            data-ar="ما تعلمته"
+          >
+            What I Learned
+          </h2>
+
+          <ul class="space-y-3 muted text-lg">
+            <li data-en="• Designing for multiple user groups." data-ar="• التصميم لعدة فئات من المستخدمين.">• Designing for multiple user groups.</li>
+            <li data-en="• Translating research into design decisions." data-ar="• تحويل نتائج البحث إلى قرارات تصميمية.">• Translating research into design decisions.</li>
+            <li data-en="• Conducting structured usability testing." data-ar="• تنفيذ اختبارات قابلية استخدام منظمة.">• Conducting structured usability testing.</li>
+            <li data-en="• Improving sensitive service experiences." data-ar="• تحسين تجارب الخدمات الحساسة.">• Improving sensitive service experiences.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section-border px-5 md:px-6 py-24 border-t">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+          <p class="italic text-xl text-blue mb-3" data-en="Explore Shaml+" data-ar="استكشف شمل+">Explore Shaml+</p>
+          <h2 class="text-3xl md:text-4xl mb-5" data-en="Explore the Project" data-ar="استعرض المشروع">Explore the Project</h2>
+          <p class="muted text-lg max-w-2xl mx-auto"
+            data-en="Explore a concise project overview or experience the interactive prototype."
+            data-ar="اطّلع على ملخص المشروع أو جرّب النموذج التفاعلي.">
+            Explore a concise project overview or experience the interactive prototype.
+          </p>
+        </div>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="Shaml_Portfolio_Short.pdf" target="_blank" rel="noopener noreferrer" class="button">
+            <span data-en="View Project Overview" data-ar="عرض ملخص المشروع">View Project Overview</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="https://www.figma.com/design/RSSEHHNXarZwMFraZsprJt/Shaml--UX-Prototype?node-id=1-2&t=cnJ1mpvzem2JhzwB-1" target="_blank" rel="noopener noreferrer" class="button">
+            <span data-en="View Prototype" data-ar="عرض النموذج التفاعلي">View Prototype</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="section-border border-t py-7 px-5 text-center muted text-base">
+    © 2026 Hajar Alharthi. All rights reserved.
+  </footer>
+
+  <script>
+    const body = document.body;
+    const themeToggle = document.getElementById("themeToggle");
+    const languageToggle = document.getElementById("languageToggle");
+
+    const savedTheme = localStorage.getItem("portfolio-theme");
+    const savedLanguage = localStorage.getItem("portfolio-language") || "en";
+
+    if (savedTheme === "light") {
+      body.classList.add("light");
+      themeToggle.textContent = "☾";
+    }
+
+    function setLanguage(language) {
+      const isArabic = language === "ar";
+
+      document.documentElement.lang = isArabic ? "ar" : "en";
+      document.documentElement.dir = isArabic ? "rtl" : "ltr";
+      languageToggle.textContent = isArabic ? "EN" : "AR";
+
+      document.querySelectorAll("[data-en][data-ar]").forEach((element) => {
+        element.textContent = isArabic
+          ? element.getAttribute("data-ar")
+          : element.getAttribute("data-en");
+      });
+
+      localStorage.setItem("portfolio-language", language);
+    }
+
+    setLanguage(savedLanguage);
+
+    themeToggle.addEventListener("click", () => {
+      body.classList.toggle("light");
+      const isLight = body.classList.contains("light");
+      themeToggle.textContent = isLight ? "☾" : "☀";
+      localStorage.setItem("portfolio-theme", isLight ? "light" : "dark");
+    });
+
+    languageToggle.addEventListener("click", () => {
+      const currentLanguage = document.documentElement.lang;
+      setLanguage(currentLanguage === "ar" ? "en" : "ar");
+    });
+
+    const orbOne = document.querySelector(".orb-one");
+    const orbTwo = document.querySelector(".orb-two");
+
+    window.addEventListener("mousemove", (event) => {
+      const x = (event.clientX / window.innerWidth - 0.5) * 18;
+      const y = (event.clientY / window.innerHeight - 0.5) * 18;
+
+      orbOne.style.transform = `translate(${x}px, ${y}px)`;
+      orbTwo.style.transform = `translate(${-x}px, ${-y}px)`;
+    });
+  </script>
+
+</body>
+</html>
