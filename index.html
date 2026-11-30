@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Hajar Alharthi — UI/UX designer and Human-Computer Interaction student at Umm Al-Qura University." />
+  <meta name="theme-color" content="#0B1220" />
+  <title>Hajar Alharthi — HCI Portfolio</title>
+
+  <script src="https://cdn.tailwindcss.com/3.4.5"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    if (window.tailwind) tailwind.config = {
+      theme: {
+        extend: {
+          colors: { blue: "#4F8EF7", blueHover: "#79AFFF" },
+          fontFamily: {
+            display: ["Cormorant Garamond", "serif"],
+            sans: ["Manrope", "system-ui", "sans-serif"]
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #0B1220;
+      --card: #131D2E;
+      --card-hover: #1A2740;
+      --text: #F3F6FB;
+      --muted: #A3AFC4;
+      --accent: #4F8EF7;
+      --accent-strong: #79AFFF;
+      --border: rgba(255,255,255,0.08);
+      --soft-border: rgba(255,255,255,0.14);
+      --header-bg: rgba(11,18,32,0.78);
+      --shadow: 0 24px 50px rgba(24,78,150,0.22);
+      --grid: rgba(255,255,255,0.028);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body.light {
+      --bg: #F5F8FC;
+      --card: #FFFFFF;
+      --card-hover: #EEF4FC;
+      --text: #0F172A;
+      --muted: #4E5B6E;
+      --accent: #2463D6;
+      --accent-strong: #1A4FB5;
+      --border: rgba(15,23,42,0.09);
+      --soft-border: rgba(15,23,42,0.16);
+      --header-bg: rgba(245,248,252,0.85);
+      --shadow: 0 20px 45px rgba(30,64,175,0.12);
+      --grid: rgba(15,23,42,0.035);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "Manrope", system-ui, sans-serif;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 88% 6%, rgba(79,142,247,0.16), transparent 30%),
+        radial-gradient(circle at 8% 70%, rgba(121,175,255,0.08), transparent 26%),
+        var(--bg);
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse at center, #000 40%, transparent 85%);
+      pointer-events: none;
+      z-index: -3;
+    }
+
+    h1, h2, h3, .display { font-family: "Cormorant Garamond", serif; font-weight: 700; }
+    ::selection { background: var(--accent); color: #fff; }
+    section { scroll-margin-top: 84px; }
+
+    .text-accent { color: var(--accent); }
+    .muted { color: var(--muted); }
+    .main-text { color: var(--text); }
+    .section-border, .footer-border { border-color: var(--border); }
+    .divider { background: var(--soft-border); }
+
+    .eyebrow {
+      font-family: "Cormorant Garamond", serif;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .section-title { letter-spacing: 0.04em; text-transform: uppercase; }
+
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+    .skip-link {
+      position: absolute; left: 16px; top: -60px; z-index: 100;
+      background: var(--accent); color: #fff; padding: 10px 16px; border-radius: 10px;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus { top: 12px; }
+
+    /* Scroll progress */
+    .progress {
+      position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60;
+      background: linear-gradient(90deg, var(--accent), var(--accent-strong));
+      transform-origin: 0 50%; transform: scaleX(0);
+    }
+    [dir="rtl"] .progress { transform-origin: 100% 50%; }
+
+    /* Header */
+    .site-header {
+      background: var(--header-bg);
+      border-color: transparent;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .site-header.scrolled { border-color: var(--border); box-shadow: 0 8px 30px rgba(0,0,0,0.12); }
+    .site-header nav { transition: padding 0.3s var(--ease); }
+    .site-header.scrolled nav { padding-top: 10px; padding-bottom: 10px; }
+
+    .logo { display: inline-flex; align-items: baseline; gap: 6px; font-size: 1.6rem; font-weight: 700; white-space: nowrap; text-decoration: none; font-family: "Cormorant Garamond", serif; }
+    .logo-first { color: var(--text); }
+    .logo-last { color: var(--accent); }
+
+    .nav-link { position: relative; color: var(--muted); font-weight: 500; transition: color 0.25s ease; }
+    .nav-link::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px;
+      background: var(--accent); transform: scaleX(0); transition: transform 0.3s var(--ease);
+    }
+    .nav-link:hover, .nav-link.active { color: var(--text); }
+    .nav-link.active::after, .nav-link:hover::after { transform: scaleX(1); }
+
+    .icon-button, .language-button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 40px; border: 1px solid var(--soft-border); background: var(--card); color: var(--text);
+      border-radius: 999px; padding: 8px 13px; cursor: pointer; font-weight: 600; font-size: 14px;
+      transition: border-color 0.25s ease, color 0.25s ease, transform 0.25s var(--ease);
+    }
+    .icon-button { width: 42px; padding: 0; }
+    .icon-button svg { width: 18px; height: 18px; }
+    .icon-button:hover, .language-button:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    .mobile-panel {
+      display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.35s var(--ease);
+    }
+    .mobile-panel.open { grid-template-rows: 1fr; }
+    .mobile-panel > div { overflow: hidden; }
+    @media (min-width: 768px) {
+      #menuToggle, .mobile-panel { display: none; }
+    }
+
+    /* Buttons */
+    .primary-button, .ghost-button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      border-radius: 999px; font-weight: 600;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s var(--ease), box-shadow 0.3s ease;
+    }
+    .primary-button { background: var(--accent); color: #fff; border: 1px solid var(--accent); }
+    .primary-button:hover { background: var(--accent-strong); border-color: var(--accent-strong); transform: translateY(-2px); box-shadow: var(--shadow); }
+    .ghost-button { border: 1px solid var(--soft-border); color: var(--text); }
+    .ghost-button:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+    .primary-button .arrow, .ghost-button .arrow { transition: transform 0.3s var(--ease); }
+    .primary-button:hover .arrow { transform: translateY(3px); }
+    .ghost-button:hover .arrow { transform: translateY(3px); }
+
+    /* Status badge */
+    .status-badge {
+      display: inline-flex; align-items: center; gap: 12px; padding: 8px 16px; margin-bottom: 26px;
+      border: 1px solid var(--border); background: var(--card); color: #3FCB76;
+      border-radius: 999px; font-size: 14px; font-weight: 600;
+    }
+    body.light .status-badge { color: #138A47; }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #35D06F; position: relative; flex-shrink: 0; }
+    .status-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #35D06F; animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { transform: scale(1); opacity: 0.75; } 70%, 100% { transform: scale(2.8); opacity: 0; } }
+
+    .hero-title { text-shadow: 0 0 40px rgba(79,142,247,0.18); }
+    .hero-title .line { display: block; }
+
+    /* Cards */
+    .card { background: var(--card); border: 1px solid var(--border); }
+
+    .project-card {
+      position: relative; overflow: hidden; display: flex; flex-direction: column;
+      background: var(--card); border: 1px solid var(--border);
+      transition: transform 0.4s var(--ease), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.4s ease;
+    }
+    .project-card::before {
+      content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+      background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.45s var(--ease);
+    }
+    [dir="rtl"] .project-card::before { transform-origin: 100% 50%; }
+    .project-card::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.3s ease;
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(79,142,247,0.12), transparent 45%);
+    }
+    .project-card:hover { transform: translateY(-6px); background: var(--card-hover); border-color: rgba(79,142,247,0.7); box-shadow: var(--shadow); }
+    .project-card:hover::before { transform: scaleX(1); }
+    .project-card:hover::after { opacity: 1; }
+    .project-arrow { color: var(--accent); transition: transform 0.35s var(--ease); }
+    .project-card:hover .project-arrow { transform: translateX(6px); }
+    [dir="rtl"] .project-arrow { transform: scaleX(-1); }
+    [dir="rtl"] .project-card:hover .project-arrow { transform: scaleX(-1) translateX(6px); }
+
+    .tag { font-size: 13px; border: 1px solid var(--soft-border); border-radius: 999px; padding: 4px 12px; color: var(--muted); }
+    .project-index { font-family: "Cormorant Garamond", serif; font-size: 15px; color: var(--muted); letter-spacing: 0.1em; }
+
+    .skill-chip {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: color-mix(in srgb, var(--card) 70%, transparent);
+      font-size: 15px; transition: border-color 0.25s ease, transform 0.25s var(--ease);
+    }
+    .skill-chip:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    /* Timeline */
+    .timeline { position: relative; }
+    .timeline::before {
+      content: ""; position: absolute; top: 8px; bottom: 8px; inset-inline-start: 7px; width: 1px; background: var(--soft-border);
+    }
+    .timeline-fill {
+      position: absolute; top: 8px; inset-inline-start: 7px; width: 1px; height: calc(100% - 16px);
+      background: var(--accent); transform-origin: top; transform: scaleY(0); transition: transform 1.4s var(--ease);
+    }
+    .timeline.in-view .timeline-fill { transform: scaleY(1); }
+    .timeline-item { position: relative; padding-inline-start: 40px; }
+    .timeline-dot {
+      position: absolute; inset-inline-start: 0; top: 6px; width: 15px; height: 15px; border-radius: 50%;
+      background: var(--bg); border: 2px solid var(--accent);
+    }
+    .timeline-item.current .timeline-dot { background: var(--accent); box-shadow: 0 0 0 5px rgba(79,142,247,0.18); }
+    .timeline ul li { position: relative; padding-inline-start: 18px; }
+    .timeline ul li::before {
+      content: ""; position: absolute; inset-inline-start: 0; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.7;
+    }
+
+    .contact-link { color: var(--accent); transition: color 0.25s ease; word-break: break-word; }
+    .contact-link:hover { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 4px; }
+
+    /* Background decoration */
+    .background-orb { position: fixed; border-radius: 999px; filter: blur(70px); pointer-events: none; z-index: -2; opacity: 0.45; transition: transform 0.6s var(--ease); }
+    .orb-one { width: 280px; height: 280px; top: 10%; right: 5%; background: rgba(79,142,247,0.18); }
+    .orb-two { width: 220px; height: 220px; left: 4%; bottom: 12%; background: rgba(121,175,255,0.12); }
+    .wireframe-line { position: fixed; width: 180px; height: 180px; border: 1px solid rgba(79,142,247,0.12); border-radius: 28px; pointer-events: none; z-index: -1; }
+    .wireframe-one { top: 24%; left: -70px; animation: drift 18s ease-in-out infinite; }
+    .wireframe-two { right: -80px; bottom: 18%; animation: drift 22s ease-in-out infinite reverse; }
+    @keyframes drift { 0%, 100% { transform: rotate(14deg) translateY(0); } 50% { transform: rotate(4deg) translateY(-24px); } }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); transition-delay: var(--d, 0s); }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    .hero-in { opacity: 0; transform: translateY(22px); animation: heroIn 0.9s var(--ease) forwards; animation-delay: var(--d, 0s); }
+    @keyframes heroIn { to { opacity: 1; transform: none; } }
+
+    .back-to-top {
+      position: fixed; bottom: 22px; inset-inline-end: 22px; z-index: 40; width: 46px; height: 46px; border-radius: 50%;
+      display: grid; place-items: center; background: var(--card); border: 1px solid var(--soft-border); color: var(--text);
+      opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity 0.3s ease, transform 0.3s var(--ease), border-color 0.25s ease;
+    }
+    .back-to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+    .back-to-top:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Arabic */
+    [dir="rtl"] body, [dir="rtl"] body * { font-family: "IBM Plex Sans Arabic", "Manrope", sans-serif !important; letter-spacing: 0 !important; }
+    [dir="rtl"] .eyebrow { font-style: normal; }
+    [dir="rtl"] .hero-title { line-height: 1.15; }
+    [dir="rtl"] .section-title { text-transform: none; }
+    .ltr-text { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+      .reveal, .hero-in { opacity: 1 !important; transform: none !important; }
+      .timeline-fill { transform: scaleY(1); }
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#main" class="skip-link" data-en="Skip to content" data-ar="انتقل إلى المحتوى">Skip to content</a>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+
+  <div class="background-orb orb-one" aria-hidden="true"></div>
+  <div class="background-orb orb-two" aria-hidden="true"></div>
+  <div class="wireframe-line wireframe-one" aria-hidden="true"></div>
+  <div class="wireframe-line wireframe-two" aria-hidden="true"></div>
+
+  <header class="site-header fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b" id="siteHeader">
+    <nav class="max-w-6xl mx-auto px-4 md:px-6 py-4 flex items-center justify-between gap-4" aria-label="Main">
+      <a href="#home" class="logo" aria-label="Hajar Alharthi">
+        <span class="logo-first" data-en="Hajar" data-ar="هاجر">Hajar</span>
+        <span class="logo-last" data-en="Alharthi" data-ar="الحارثي">Alharthi</span>
+      </a>
+
+      <div class="flex items-center gap-3 md:gap-7">
+        <div class="hidden md:flex items-center gap-7 text-[15px] whitespace-nowrap">
+          <a href="#about" class="nav-link" data-en="About" data-ar="نبذة">About</a>
+          <a href="#experience" class="nav-link" data-en="Experience" data-ar="الخبرات">Experience</a>
+          <a href="#projects" class="nav-link" data-en="Projects" data-ar="المشاريع">Projects</a>
+          <a href="#contact" class="nav-link" data-en="Contact" data-ar="التواصل">Contact</a>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="languageToggle" type="button" class="language-button" aria-label="Switch language">AR</button>
+          <button id="themeToggle" type="button" class="icon-button" aria-label="Switch color mode"></button>
+          <button id="menuToggle" type="button" class="icon-button md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobilePanel">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <div id="mobilePanel" class="mobile-panel md:hidden">
+      <div>
+        <div class="px-4 pb-4 flex flex-col gap-1 text-base">
+          <a href="#about" class="nav-link py-2" data-en="About" data-ar="نبذة">About</a>
+          <a href="#experience" class="nav-link py-2" data-en="Experience" data-ar="الخبرات">Experience</a>
+          <a href="#projects" class="nav-link py-2" data-en="Projects" data-ar="المشاريع">Projects</a>
+          <a href="#contact" class="nav-link py-2" data-en="Contact" data-ar="التواصل">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <section id="home" class="min-h-screen flex items-center px-4 md:px-6 pt-28 pb-20">
+      <div class="max-w-6xl mx-auto w-full">
+
+        <div class="status-badge hero-in" style="--d:0.05s">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-en="HCI Student · Umm Al-Qura University" data-ar="طالبة تفاعل الإنسان مع الحاسب · جامعة أم القرى">HCI Student · Umm Al-Qura University</span>
+        </div>
+
+        <p class="eyebrow text-xl md:text-2xl mb-4 hero-in" style="--d:0.15s" data-en="UI/UX Designer · HCI Student" data-ar="مصممة واجهات وتجربة مستخدم · طالبة تفاعل الإنسان مع الحاسب">UI/UX Designer · HCI Student</p>
+
+        <h1 class="hero-title text-5xl sm:text-6xl md:text-8xl leading-[0.95] mb-7 hero-in" style="--d:0.25s">
+          <span class="line" data-en="HAJAR" data-ar="هاجر">HAJAR</span>
+          <span class="line text-accent" data-en="ALHARTHI" data-ar="الحارثي">ALHARTHI</span>
+        </h1>
+
+        <p class="muted text-lg md:text-xl max-w-2xl leading-relaxed mb-10 hero-in" style="--d:0.35s"
+          data-en="I design user-centered digital experiences grounded in research, usability testing, and clear data. Seeking a UI/UX Designer or UX Researcher co-op or entry-level role starting in 2027."
+          data-ar="أصمم تجارب رقمية متمحورة حول المستخدم، مبنية على البحث واختبارات قابلية الاستخدام والبيانات الواضحة. أبحث عن فرصة تدريب تعاوني أو وظيفة مبتدئة كمصممة UI/UX أو باحثة تجربة مستخدم بدءًا من 2027.">
+          I design user-centered digital experiences grounded in research, usability testing, and clear data. Seeking a UI/UX Designer or UX Researcher co-op or entry-level role starting in 2027.
+        </p>
+
+        <div class="flex flex-wrap gap-3 hero-in" style="--d:0.45s">
+          <a href="#projects" class="primary-button px-7 py-3 text-base">
+            <span data-en="Explore My Projects" data-ar="استعرض مشاريعي">Explore My Projects</span>
+            <span class="arrow" aria-hidden="true">↓</span>
+          </a>
+          <a href="Resume.pdf" download="Hajar_Alharthi_Resume.pdf" class="ghost-button px-7 py-3 text-base">
+            <span data-en="Download Resume" data-ar="تحميل السيرة الذاتية">Download Resume</span>
+            <span class="arrow" aria-hidden="true">↓</span>
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section-border py-24 px-4 md:px-6 border-t">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-[0.8fr_1px_2fr] gap-8 md:gap-12 items-start">
+          <div class="reveal">
+            <p class="eyebrow text-xl mb-2" data-en="A little about me" data-ar="نبذة بسيطة عني">A little about me</p>
+            <h2 class="section-title text-4xl md:text-5xl" data-en="About Me" data-ar="نبذة عني">About Me</h2>
+          </div>
+
+          <div class="divider hidden md:block w-px h-full"></div>
+
+          <div class="reveal" style="--d:0.1s">
+            <p class="main-text text-lg md:text-xl leading-relaxed mb-5"
+              data-en="I am a Human-Computer Interaction student at Umm Al-Qura University and a UI/UX designer with hands-on experience in user research, usability testing, and data visualization."
+              data-ar="أنا طالبة في تخصص تفاعل الإنسان مع الحاسب بجامعة أم القرى، ومصممة واجهات وتجربة مستخدم لدي خبرة عملية في أبحاث المستخدم واختبارات قابلية الاستخدام وتصوير البيانات.">
+              I am a Human-Computer Interaction student at Umm Al-Qura University and a UI/UX designer with hands-on experience in user research, usability testing, and data visualization.
+            </p>
+            <p class="muted text-lg leading-relaxed"
+              data-en="During my internship at Holy Makkah Municipality, I evaluated internal systems and built Power BI dashboards for leadership. I work through Design Thinking, from interviews and journey maps to high-fidelity Figma prototypes."
+              data-ar="خلال تدريبي في أمانة العاصمة المقدسة قيّمت الأنظمة الداخلية وبنيت لوحات Power BI للقيادة. أعمل وفق منهجية التفكير التصميمي، من المقابلات وخرائط الرحلة إلى النماذج عالية الدقة في Figma.">
+              During my internship at Holy Makkah Municipality, I evaluated internal systems and built Power BI dashboards for leadership. I work through Design Thinking, from interviews and journey maps to high-fidelity Figma prototypes.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-5 mt-14">
+          <div class="card rounded-3xl p-7 reveal">
+            <h3 class="section-title text-xl text-accent mb-5" data-en="UI/UX & HCI" data-ar="تجربة المستخدم والتفاعل">UI/UX & HCI</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-chip" data-en="User-Centered Design" data-ar="التصميم المتمحور حول المستخدم">User-Centered Design</span>
+              <span class="skill-chip" data-en="UX Research" data-ar="أبحاث تجربة المستخدم">UX Research</span>
+              <span class="skill-chip" data-en="Design Thinking" data-ar="التفكير التصميمي">Design Thinking</span>
+              <span class="skill-chip" data-en="Usability Testing" data-ar="اختبارات قابلية الاستخدام">Usability Testing</span>
+              <span class="skill-chip" data-en="Heuristic Evaluation" data-ar="التقييم الاستدلالي">Heuristic Evaluation</span>
+              <span class="skill-chip" data-en="Information Architecture" data-ar="بنية المعلومات">Information Architecture</span>
+              <span class="skill-chip" data-en="User Journeys" data-ar="رحلات المستخدم">User Journeys</span>
+              <span class="skill-chip" data-en="Wireframing" data-ar="المخططات الهيكلية">Wireframing</span>
+              <span class="skill-chip" data-en="High-Fidelity Prototyping" data-ar="النماذج عالية الدقة">High-Fidelity Prototyping</span>
+            </div>
+          </div>
+
+          <div class="card rounded-3xl p-7 reveal" style="--d:0.1s">
+            <h3 class="section-title text-xl text-accent mb-5" data-en="Tools & Development" data-ar="الأدوات والتطوير">Tools & Development</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="skill-chip">Figma</span>
+              <span class="skill-chip">Microsoft Power BI</span>
+              <span class="skill-chip">Miro</span>
+              <span class="skill-chip">Microsoft Excel</span>
+              <span class="skill-chip">Canva</span>
+              <span class="skill-chip">HTML</span>
+              <span class="skill-chip">CSS</span>
+              <span class="skill-chip">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="card rounded-3xl p-7 reveal" style="--d:0.2s">
+            <h3 class="section-title text-xl text-accent mb-5" data-en="Soft Skills & Languages" data-ar="المهارات الشخصية واللغات">Soft Skills & Languages</h3>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="skill-chip" data-en="Critical Thinking" data-ar="التفكير النقدي">Critical Thinking</span>
+              <span class="skill-chip" data-en="Cross-Functional Collaboration" data-ar="التعاون مع فرق متعددة">Cross-Functional Collaboration</span>
+              <span class="skill-chip" data-en="Problem Solving" data-ar="حل المشكلات">Problem Solving</span>
+              <span class="skill-chip" data-en="Attention to Detail" data-ar="الاهتمام بالتفاصيل">Attention to Detail</span>
+              <span class="skill-chip" data-en="Time Management" data-ar="إدارة الوقت">Time Management</span>
+            </div>
+            <p class="muted text-[15px] leading-relaxed">
+              <span class="main-text font-semibold" data-en="Arabic:" data-ar="العربية:">Arabic:</span>
+              <span data-en="Native" data-ar="اللغة الأم">Native</span><br />
+              <span class="main-text font-semibold" data-en="English:" data-ar="الإنجليزية:">English:</span>
+              <span data-en="Professional Working Proficiency" data-ar="كفاءة مهنية في العمل">Professional Working Proficiency</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section-border py-24 px-4 md:px-6 border-t">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-[0.8fr_1px_2fr] gap-8 md:gap-12 items-start">
+          <div class="reveal md:sticky md:top-28">
+            <p class="eyebrow text-xl mb-2" data-en="Where I've worked & studied" data-ar="أين عملت ودرست">Where I've worked & studied</p>
+            <h2 class="section-title text-4xl md:text-5xl mb-6" data-en="Experience" data-ar="الخبرات">Experience</h2>
+            <a href="Resume.pdf" download="Hajar_Alharthi_Resume.pdf" class="ghost-button px-6 py-2.5 text-[15px]">
+              <span data-en="Full Resume (PDF)" data-ar="السيرة الذاتية كاملة (PDF)">Full Resume (PDF)</span>
+              <span class="arrow" aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div class="divider hidden md:block w-px h-full"></div>
+
+          <div class="timeline space-y-12" id="timeline">
+            <div class="timeline-fill" aria-hidden="true"></div>
+
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <p class="text-sm uppercase tracking-[0.14em] text-accent mb-2" data-en="July 2026 – December 2026" data-ar="يوليو 2026 – ديسمبر 2026">July 2026 – December 2026</p>
+              <h3 class="text-3xl mb-1" data-en="UI/UX & Data Analysis Intern" data-ar="متدربة تصميم تجربة المستخدم وتحليل البيانات">UI/UX & Data Analysis Intern</h3>
+              <p class="muted mb-5" data-en="Holy Makkah Municipality · Makkah, Saudi Arabia" data-ar="أمانة العاصمة المقدسة · مكة المكرمة">Holy Makkah Municipality · Makkah, Saudi Arabia</p>
+              <ul class="space-y-3 main-text leading-relaxed">
+                <li data-en="Conducted heuristic evaluations and usability reviews of 10+ internal digital platforms, identifying usability issues and prioritizing them by severity for development teams." data-ar="أجريت تقييمات استدلالية ومراجعات لقابلية الاستخدام لأكثر من 10 منصات رقمية داخلية، وحددت مشكلات قابلية الاستخدام ورتبتها حسب خطورتها لفرق التطوير.">Conducted heuristic evaluations and usability reviews of 10+ internal digital platforms, identifying usability issues and prioritizing them by severity for development teams.</li>
+                <li data-en="Built and automated weekly Power BI performance dashboards covering multiple departments, replacing manual reporting for executive leadership." data-ar="بنيت وأتمتّ لوحات أداء أسبوعية في Power BI تغطي عدة إدارات، لتحل محل التقارير اليدوية المقدمة للقيادة التنفيذية.">Built and automated weekly Power BI performance dashboards covering multiple departments, replacing manual reporting for executive leadership.</li>
+                <li data-en="Standardized interface patterns across internal applications, improving design consistency and reducing workflow friction." data-ar="وحّدت أنماط الواجهات عبر التطبيقات الداخلية، مما حسّن اتساق التصميم وقلل العوائق في سير العمل.">Standardized interface patterns across internal applications, improving design consistency and reducing workflow friction.</li>
+                <li data-en="Collaborated with cross-functional teams to embed user-centered design principles into ongoing digital transformation initiatives." data-ar="تعاونت مع فرق متعددة التخصصات لتضمين مبادئ التصميم المتمحور حول المستخدم في مبادرات التحول الرقمي.">Collaborated with cross-functional teams to embed user-centered design principles into ongoing digital transformation initiatives.</li>
+              </ul>
+            </article>
+
+            <article class="timeline-item current reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <p class="text-sm uppercase tracking-[0.14em] text-accent mb-2" data-en="2026 – 2027 · Graduation Project" data-ar="2026 – 2027 · مشروع التخرج">2026 – 2027 · Graduation Project</p>
+              <h3 class="text-3xl mb-1" data-en="Shaml+ – Multi-Platform Ecosystem" data-ar="شمل+ – منظومة متعددة المنصات">Shaml+ – Multi-Platform Ecosystem</h3>
+              <p class="muted mb-5" data-en="Parent App · Child App · Admin Dashboard · Smartwatch" data-ar="تطبيق الوالدين · تطبيق الطفل · لوحة الإدارة · الساعة الذكية">Parent App · Child App · Admin Dashboard · Smartwatch</p>
+              <ul class="space-y-3 main-text leading-relaxed">
+                <li data-en="Designed an end-to-end digital solution for separated families across four touchpoints." data-ar="صممت حلًا رقميًا متكاملًا للأسر المنفصلة عبر أربع نقاط تفاعل.">Designed an end-to-end digital solution for separated families across four touchpoints.</li>
+                <li data-en="Led user research through interviews, synthesizing findings into personas, empathy maps, and user journey maps." data-ar="قدت أبحاث المستخدم عبر المقابلات، وحولت النتائج إلى شخصيات افتراضية وخرائط تعاطف وخرائط رحلة المستخدم.">Led user research through interviews, synthesizing findings into personas, empathy maps, and user journey maps.</li>
+                <li data-en="Built high-fidelity Figma prototypes and ran usability testing with 15+ participants, iterating on the designs based on their findings." data-ar="بنيت نماذج تفاعلية عالية الدقة في Figma وأجريت اختبارات قابلية الاستخدام مع أكثر من 15 مشاركًا، وطورت التصاميم بناءً على النتائج.">Built high-fidelity Figma prototypes and ran usability testing with 15+ participants, iterating on the designs based on their findings.</li>
+              </ul>
+              <a href="Shaml.html" class="contact-link inline-flex items-center gap-2 mt-5 font-semibold">
+                <span data-en="Read the case study" data-ar="اقرأ دراسة الحالة">Read the case study</span>
+                <span class="project-arrow" aria-hidden="true">→</span>
+              </a>
+            </article>
+
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <p class="text-sm uppercase tracking-[0.14em] text-accent mb-2" data-en="Expected Graduation: July 2027" data-ar="التخرج المتوقع: يوليو 2027">Expected Graduation: July 2027</p>
+              <h3 class="text-3xl mb-1" data-en="B.Sc. in Human-Computer Interaction" data-ar="بكالوريوس تفاعل الإنسان مع الحاسب">B.Sc. in Human-Computer Interaction</h3>
+              <p class="muted" data-en="Software Engineering Department, College of Computers · Umm Al-Qura University" data-ar="قسم هندسة البرمجيات، كلية الحاسبات · جامعة أم القرى">Software Engineering Department, College of Computers · Umm Al-Qura University</p>
+            </article>
+
+            <article class="timeline-item reveal">
+              <span class="timeline-dot" aria-hidden="true"></span>
+              <p class="text-sm uppercase tracking-[0.14em] text-accent mb-2">2023 – 2024</p>
+              <h3 class="text-3xl mb-1" data-en="Organizer · Computer Club" data-ar="منظمة · نادي الحاسب">Organizer · Computer Club</h3>
+              <p class="muted mb-4" data-en="College of Computers, Umm Al-Qura University" data-ar="كلية الحاسبات، جامعة أم القرى">College of Computers, Umm Al-Qura University</p>
+              <ul class="space-y-3 main-text leading-relaxed">
+                <li data-en="Co-organized 5+ university events and technical workshops, coordinating multi-member teams on planning, communication, and execution." data-ar="شاركت في تنظيم أكثر من 5 فعاليات جامعية وورش تقنية، ونسقت بين فرق متعددة الأعضاء في التخطيط والتواصل والتنفيذ.">Co-organized 5+ university events and technical workshops, coordinating multi-member teams on planning, communication, and execution.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section-border py-24 px-4 md:px-6 border-t">
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal">
+          <p class="eyebrow text-xl mb-2" data-en="Selected case studies" data-ar="دراسات حالة مختارة">Selected case studies</p>
+          <h2 class="section-title text-4xl md:text-5xl mb-12" data-en="Academic Projects" data-ar="المشاريع الأكاديمية">Academic Projects</h2>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6">
+
+          <a href="Shaml.html" class="project-card rounded-3xl p-7 md:p-8 reveal">
+            <div class="flex items-center justify-between mb-4">
+              <p class="text-sm uppercase tracking-[0.14em] text-accent" data-en="HCI · Graduation Project" data-ar="تفاعل الإنسان مع الحاسب · مشروع التخرج">HCI · Graduation Project</p>
+              <span class="project-index">01</span>
+            </div>
+            <h3 class="text-3xl md:text-4xl mb-4">Shaml+</h3>
+            <p class="muted text-lg leading-relaxed mb-7 flex-1"
+              data-en="A multi-platform ecosystem for separated families, improving external child visitation for parents, children, and administrators."
+              data-ar="منظومة متعددة المنصات للأسر المنفصلة، تحسّن تجربة الزيارات الخارجية للأطفال للوالدين والأطفال والإداريين.">
+              A multi-platform ecosystem for separated families, improving external child visitation for parents, children, and administrators.
+            </p>
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex flex-wrap gap-2">
+                <span class="tag" data-en="UX Research" data-ar="أبحاث تجربة المستخدم">UX Research</span>
+                <span class="tag" data-en="Usability Testing" data-ar="اختبارات قابلية الاستخدام">Usability Testing</span>
+                <span class="tag" data-en="Prototyping" data-ar="النمذجة الأولية">Prototyping</span>
+              </div>
+              <span class="project-arrow text-xl" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a href="museum.html" class="project-card rounded-3xl p-7 md:p-8 reveal" style="--d:0.1s">
+            <div class="flex items-center justify-between mb-4">
+              <p class="text-sm uppercase tracking-[0.14em] text-accent" data-en="Prototyping Methods Project" data-ar="مشروع أساليب النمذجة الأولية">Prototyping Methods Project</p>
+              <span class="project-index">02</span>
+            </div>
+            <h3 class="text-3xl md:text-4xl mb-4">Museum QR Guide</h3>
+            <p class="muted text-lg leading-relaxed mb-7 flex-1"
+              data-en="An interactive museum guide that helps visitors access exhibit information through QR codes and clear navigation."
+              data-ar="دليل متحف تفاعلي يساعد الزوار على الوصول إلى معلومات المعروضات عبر رموز QR وتنقل واضح.">
+              An interactive museum guide that helps visitors access exhibit information through QR codes and clear navigation.
+            </p>
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex flex-wrap gap-2">
+                <span class="tag" data-en="Prototyping" data-ar="النمذجة الأولية">Prototyping</span>
+                <span class="tag" data-en="Task Flows" data-ar="تدفقات المهام">Task Flows</span>
+              </div>
+              <span class="project-arrow text-xl" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a href="blossomia.html" class="project-card rounded-3xl p-7 md:p-8 reveal">
+            <div class="flex items-center justify-between mb-4">
+              <p class="text-sm uppercase tracking-[0.14em] text-accent" data-en="User Experience Project" data-ar="مشروع تجربة المستخدم">User Experience Project</p>
+              <span class="project-index">03</span>
+            </div>
+            <h3 class="text-3xl md:text-4xl mb-4">Blossomia</h3>
+            <p class="muted text-lg leading-relaxed mb-7 flex-1"
+              data-en="A flower-shopping experience focused on personalization, customization, and understanding customer needs."
+              data-ar="تجربة لشراء الزهور تركز على التخصيص وفهم احتياجات العملاء.">
+              A flower-shopping experience focused on personalization, customization, and understanding customer needs.
+            </p>
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex flex-wrap gap-2">
+                <span class="tag" data-en="Personas" data-ar="الشخصيات الافتراضية">Personas</span>
+                <span class="tag" data-en="Journey Maps" data-ar="خرائط رحلة المستخدم">Journey Maps</span>
+              </div>
+              <span class="project-arrow text-xl" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+          <a href="sportify.html" class="project-card rounded-3xl p-7 md:p-8 reveal" style="--d:0.1s">
+            <div class="flex items-center justify-between mb-4">
+              <p class="text-sm uppercase tracking-[0.14em] text-accent" data-en="Visual Design Project" data-ar="مشروع التصميم البصري">Visual Design Project</p>
+              <span class="project-index">04</span>
+            </div>
+            <h3 class="text-3xl md:text-4xl mb-4">Sportify</h3>
+            <p class="muted text-lg leading-relaxed mb-7 flex-1"
+              data-en="A visual design project exploring hierarchy, typography, branding, and modern mobile fitness interface design."
+              data-ar="مشروع تصميم بصري يستكشف التسلسل الهرمي والطباعة والهوية وتصميم واجهات تطبيقات اللياقة.">
+              A visual design project exploring hierarchy, typography, branding, and modern mobile fitness interface design.
+            </p>
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex flex-wrap gap-2">
+                <span class="tag" data-en="Visual Design" data-ar="التصميم البصري">Visual Design</span>
+                <span class="tag" data-en="Typography" data-ar="الطباعة">Typography</span>
+              </div>
+              <span class="project-arrow text-xl" aria-hidden="true">→</span>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section-border py-24 px-4 md:px-6 border-t">
+      <div class="max-w-6xl mx-auto">
+        <div class="grid md:grid-cols-[0.8fr_1px_2fr] gap-8 md:gap-12 items-start">
+          <div class="reveal">
+            <p class="eyebrow text-xl mb-2" data-en="Get in touch" data-ar="للتواصل">Get in touch</p>
+            <h2 class="section-title text-4xl md:text-5xl" data-en="Contact" data-ar="التواصل">Contact</h2>
+          </div>
+
+          <div class="divider hidden md:block w-px h-full"></div>
+
+          <div class="reveal" style="--d:0.1s">
+            <p class="main-text text-lg md:text-xl leading-relaxed mb-8 max-w-2xl"
+              data-en="Open to UI/UX co-op and entry-level opportunities starting in 2027, as well as collaborations and HCI-related projects."
+              data-ar="متاحة لفرص التدريب التعاوني والوظائف المبتدئة في تصميم تجربة المستخدم بدءًا من 2027، وكذلك للتعاون والمشاريع المتعلقة بتفاعل الإنسان مع الحاسب.">
+              Open to UI/UX co-op and entry-level opportunities starting in 2027, as well as collaborations and HCI-related projects.
+            </p>
+
+            <dl class="space-y-4 text-[17px]">
+              <div class="flex flex-wrap gap-x-4">
+                <dt class="muted w-24 shrink-0" data-en="Email" data-ar="البريد">Email</dt>
+                <dd><a href="mailto:hajiralharthi1@gmail.com" class="contact-link ltr-text">hajiralharthi1@gmail.com</a></dd>
+              </div>
+              <div class="flex flex-wrap gap-x-4">
+                <dt class="muted w-24 shrink-0" data-en="LinkedIn" data-ar="لينكدإن">LinkedIn</dt>
+                <dd><a href="https://www.linkedin.com/in/hajar-alharthi-b002842bb" target="_blank" rel="noopener noreferrer" class="contact-link ltr-text">linkedin.com/in/hajar-alharthi-b002842bb</a></dd>
+              </div>
+              <div class="flex flex-wrap gap-x-4">
+                <dt class="muted w-24 shrink-0" data-en="Phone" data-ar="الجوال">Phone</dt>
+                <dd><a href="tel:+966565047783" class="contact-link ltr-text">+966 56 504 7783</a></dd>
+              </div>
+              <div class="flex flex-wrap gap-x-4">
+                <dt class="muted w-24 shrink-0" data-en="Location" data-ar="الموقع">Location</dt>
+                <dd class="main-text" data-en="Makkah, Saudi Arabia" data-ar="مكة المكرمة، المملكة العربية السعودية">Makkah, Saudi Arabia</dd>
+              </div>
+            </dl>
+
+            <div class="flex flex-wrap gap-3 pt-8">
+              <a href="Resume.pdf" download="Hajar_Alharthi_Resume.pdf" class="primary-button px-7 py-3 text-base">
+                <span class="arrow" aria-hidden="true">↓</span>
+                <span data-en="Download Resume" data-ar="تحميل السيرة الذاتية">Download Resume</span>
+              </a>
+              <a href="mailto:hajiralharthi1@gmail.com" class="ghost-button px-7 py-3 text-base">
+                <span data-en="Send an Email" data-ar="أرسل بريدًا">Send an Email</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-border border-t py-7 px-4 text-center muted text-sm">
+    <span data-en="© 2026 Hajar Alharthi. All rights reserved." data-ar="© 2026 هاجر الحارثي. جميع الحقوق محفوظة.">© 2026 Hajar Alharthi. All rights reserved.</span>
+  </footer>
+
+  <a href="#home" class="back-to-top" id="backToTop" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </a>
+
+  <script>
+    const body = document.body;
+    const themeToggle = document.getElementById("themeToggle");
+    const languageToggle = document.getElementById("languageToggle");
+    const menuToggle = document.getElementById("menuToggle");
+    const mobilePanel = document.getElementById("mobilePanel");
+    const header = document.getElementById("siteHeader");
+    const progress = document.getElementById("progress");
+    const backToTop = document.getElementById("backToTop");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const store = {
+      get(key) { try { return localStorage.getItem(key); } catch (e) { return null; } },
+      set(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+    };
+
+    // Theme
+    const sunIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    const moonIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+
+    function applyTheme(theme) {
+      const isLight = theme === "light";
+      body.classList.toggle("light", isLight);
+      themeToggle.innerHTML = isLight ? moonIcon : sunIcon;
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", isLight ? "#F5F8FC" : "#0B1220");
+    }
+    const savedTheme = store.get("portfolio-theme");
+    applyTheme(savedTheme || (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"));
+
+    themeToggle.addEventListener("click", () => {
+      const next = body.classList.contains("light") ? "dark" : "light";
+      applyTheme(next);
+      store.set("portfolio-theme", next);
+    });
+
+    // Language
+    function setLanguage(language) {
+      const isArabic = language === "ar";
+      document.documentElement.lang = isArabic ? "ar" : "en";
+      document.documentElement.dir = isArabic ? "rtl" : "ltr";
+      languageToggle.textContent = isArabic ? "EN" : "AR";
+      document.querySelectorAll("[data-en][data-ar]").forEach((el) => {
+        el.textContent = isArabic ? el.getAttribute("data-ar") : el.getAttribute("data-en");
+      });
+      store.set("portfolio-language", language);
+    }
+    setLanguage(store.get("portfolio-language") || "en");
+    languageToggle.addEventListener("click", () => {
+      setLanguage(document.documentElement.lang === "ar" ? "en" : "ar");
+    });
+
+    // Mobile menu
+    function closeMenu() {
+      mobilePanel.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+    }
+    menuToggle.addEventListener("click", () => {
+      const open = mobilePanel.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
+    });
+    mobilePanel.querySelectorAll("a").forEach((a) => a.addEventListener("click", closeMenu));
+
+    // Scroll: header, progress bar, back-to-top
+    let ticking = false;
+    function onScroll() {
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      header.classList.toggle("scrolled", y > 20);
+      progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+      backToTop.classList.toggle("show", y > 700);
+      ticking = false;
+    }
+    window.addEventListener("scroll", () => {
+      if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+    }, { passive: true });
+    onScroll();
+
+    // Reveal on scroll
+    if ("IntersectionObserver" in window && !reduceMotion) {
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+      const timeline = document.getElementById("timeline");
+      new IntersectionObserver((entries, obs) => {
+        if (entries[0].isIntersecting) { timeline.classList.add("in-view"); obs.disconnect(); }
+      }, { threshold: 0.15 }).observe(timeline);
+    } else {
+      document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+      document.getElementById("timeline").classList.add("in-view");
+    }
+
+    // Active nav link
+    const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id;
+          navLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === `#${id}`));
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main section[id]").forEach((s) => sectionObserver.observe(s));
+
+    // Pointer effects (mouse only)
+    if (window.matchMedia("(pointer: fine)").matches && !reduceMotion) {
+      const orbOne = document.querySelector(".orb-one");
+      const orbTwo = document.querySelector(".orb-two");
+      window.addEventListener("mousemove", (e) => {
+        const x = (e.clientX / window.innerWidth - 0.5) * 24;
+        const y = (e.clientY / window.innerHeight - 0.5) * 24;
+        orbOne.style.transform = `translate(${x}px, ${y}px)`;
+        orbTwo.style.transform = `translate(${-x}px, ${-y}px)`;
+      }, { passive: true });
+
+      document.querySelectorAll(".project-card").forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+          card.style.setProperty("--my", `${e.clientY - r.top}px`);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
